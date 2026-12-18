@@ -1,0 +1,13 @@
+images {
+ image: "equation_key.svg" COMP;
+ image: "equation_display.svg" COMP;
+ image: "equation_field.svg" COMP;
+ image: "equation_field_outline.svg" COMP;
+ image: "equation_popup.svg" COMP;
+ image: "equation_radio.svg" COMP;
+ image: "equation_radio_on.svg" COMP;
+ image: "equation_toggle.svg" COMP;
+ image: "equation_toggle_on.svg" COMP;
+ image: "equation_copy.svg" COMP;
+ image: "equation_check.svg" COMP;
+}

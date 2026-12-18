@@ -1,0 +1,36 @@
+/* Clarity: every colour follows the active Elementary theme through Edje
+ * colour classes, so the calculator tracks the system light/dark palette.
+ * Artwork is white (alpha masks); the colour class tints it.
+ * CC(name)       -> white tinted by the class
+ * CCA(name, a)   -> same, with extra opacity a (0..255)                    */
+#define CC(_n) 255 255 255 255; color_class: _n
+#define CCA(_n, _a) 255 255 255 _a; color_class: _n
+#define BG CC(":bg")
+#define PANEL CC("/bg/normal/frame")
+#define WELL CC("/bg/normal/entry")
+#define KEY CC("/bg/normal/button")
+#define KEY_PRESSED CC("/bg/pressed/button")
+#define SEL CC("/bg/selected/list/item")
+#define INK CC(":fg")
+#define MUTE CC("/fg/disabled/button")
+#define ACCENT CC(":selected")
+#define ON_ACCENT CC(":bg")
+#define OPERATOR_INK ACCENT
+#define UI_FONT "Roboto"
+#define UI_FONT_BOLD "Roboto:style=Bold"
+#define ENTRY_STYLE "font=Roboto font_size=11 color=#ffffffff wrap=none"
+#define GUIDE_STYLE "font=Roboto font_size=11 color=#ffffffff wrap=none"
+#define LABEL_STYLE "font=Roboto font_size=10 color=#ffffffff wrap=none"
+#define THEME_LABEL "Clarity"
+#include "equation_images.edc"
+efl_version: 1 26;
+data { item: "equation.theme.name" THEME_LABEL; item: "equation.theme.version" "1"; }
+collections {
+ #include "groups/equation_frame.edc"
+ #include "groups/equation_buttons.edc"
+ #include "groups/equation_choices.edc"
+ #include "groups/equation_fields.edc"
+ #include "groups/equation_popup.edc"
+ #include "groups/equation_display.edc"
+ #include "groups/equation_results.edc"
+}
