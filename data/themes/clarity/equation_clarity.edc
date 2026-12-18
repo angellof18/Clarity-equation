@@ -24,7 +24,7 @@
 #define THEME_LABEL "Clarity"
 #include "equation_images.edc"
 efl_version: 1 26;
-data { item: "equation.theme.name" THEME_LABEL; item: "equation.theme.version" "1"; item: "equation.theme.native" "1"; }
+data { item: "equation.theme.name" THEME_LABEL; item: "equation.theme.version" "1"; item: "equation.theme.native" "1"; item: "equation.theme.simple_wide" "1"; }
 collections {
  #include "groups/equation_frame.edc"
  #include "groups/equation_buttons.edc"

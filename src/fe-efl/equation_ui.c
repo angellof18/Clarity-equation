@@ -251,6 +251,8 @@ equation_result_rows_theme(Equation_Ui *ui)
      }
 }
 
+static void equation_mode_cb(void *data, Evas_Object *object, void *event_info);
+
 static void
 equation_theme_apply(Equation_Ui *ui, const char *name)
 {
@@ -272,6 +274,7 @@ equation_theme_apply(Equation_Ui *ui, const char *name)
    elm_layout_file_set(ui->display, path, "equation/display");
    for (size_t i = 0; i < EINA_C_ARRAY_LENGTH(ui->keypad_gutters); ++i)
      elm_layout_file_set(ui->keypad_gutters[i], path, "equation/keypad-gutter");
+   equation_mode_cb(ui, NULL, NULL);
    elm_object_part_content_set(ui->display, "equation.copy", ui->copy);
    if (ui->copy_timer)
      {
@@ -450,6 +453,8 @@ equation_mode_cb(void *data, Evas_Object *object EINA_UNUSED, void *event_info E
    ui->config.mode = elm_radio_value_get(ui->mode);
    bool simple = ui->config.mode == EQUATION_LAYOUT_SIMPLE;
    bool programmer = ui->config.mode == EQUATION_LAYOUT_PROGRAMMER;
+   /* Themes may drop the side panels so the Simple keypad can use the full width. */
+   bool wide = simple && equation_theme_simple_wide(ui->theme_path);
    elm_box_unpack(ui->keypads, ui->function_box);
    elm_box_unpack(ui->function_box, ui->scientific);
    elm_box_unpack(ui->function_box, ui->programmer);
@@ -473,12 +478,13 @@ equation_mode_cb(void *data, Evas_Object *object EINA_UNUSED, void *event_info E
    evas_object_size_hint_align_set(ui->display, EVAS_HINT_FILL, simple ? EVAS_HINT_FILL : 0.5);
    evas_object_size_hint_min_set(ui->display, 0, ELM_SCALE_SIZE(simple ? 136 : 96));
    evas_object_size_hint_weight_set(ui->keypads, EVAS_HINT_EXPAND, simple ? 0 : EVAS_HINT_EXPAND);
-   evas_object_size_hint_weight_set(ui->common, simple ? 0 : EVAS_HINT_EXPAND, EVAS_HINT_EXPAND);
+   evas_object_size_hint_weight_set(ui->common, simple && !wide ? 0 : EVAS_HINT_EXPAND,
+                                    EVAS_HINT_EXPAND);
    for (size_t i = 0; i < EINA_C_ARRAY_LENGTH(ui->keypad_gutters); ++i)
      {
         Evas_Object *gutter = ui->keypad_gutters[i];
         elm_box_unpack(ui->keypads, gutter);
-        if (simple)
+        if (simple && !wide)
           {
              if (i == 0)
                elm_box_pack_start(ui->keypads, gutter);

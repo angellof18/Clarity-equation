@@ -145,3 +145,12 @@ equation_theme_colors_watch(Evas_Object *window)
        = ecore_event_handler_add(ELM_EVENT_CONFIG_ALL_CHANGED, equation_theme_colors_changed, NULL);
    equation_theme_colors_sync();
 }
+
+/* "equation.theme.simple_wide" = "1": in Simple mode the keypad uses the full
+ * width instead of sitting between two decorative side panels. */
+bool
+equation_theme_simple_wide(const char *path)
+{
+   const char *value = path ? edje_file_data_get(path, "equation.theme.simple_wide") : NULL;
+   return value && !strcmp(value, "1");
+}
