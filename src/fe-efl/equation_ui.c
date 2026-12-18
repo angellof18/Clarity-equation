@@ -660,6 +660,7 @@ equation_ui_show(void)
         free(ui);
         return NULL;
      }
+   equation_theme_colors_watch(ui->window);
    equation_window_menu_set(ui->window, equation_menu_show, ui);
    elm_win_autodel_set(ui->window, EINA_TRUE);
    evas_object_data_set(ui->window, "equation_ui", ui);

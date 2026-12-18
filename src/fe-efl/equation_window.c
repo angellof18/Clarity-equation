@@ -4,6 +4,7 @@
 
 #include "equation_window.h"
 #include "equation_intl.h"
+#include "equation_theme.h"
 #include <Ecore_Evas.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -173,8 +174,12 @@ equation_window_add(Evas_Object *parent, const char *title, const char *path, El
      elm_win_icon_object_set(chrome->window, icon);
    else
      evas_object_del(icon);
-   elm_win_borderless_set(chrome->window, EINA_TRUE);
-   elm_win_alpha_set(chrome->window, EINA_TRUE);
+   {
+      /* Native themes keep the window manager decorations. */
+      Eina_Bool native = equation_theme_native(path);
+      elm_win_borderless_set(chrome->window, !native);
+      elm_win_alpha_set(chrome->window, !native);
+   }
    elm_win_autodel_set(chrome->window, EINA_TRUE);
    elm_object_theme_set(chrome->window, theme);
    chrome->frame = elm_layout_add(chrome->window);
@@ -226,6 +231,12 @@ equation_window_theme_set(Evas_Object *window, const char *path)
    elm_object_part_content_unset(chrome->frame, "equation.controls");
    if (chrome->menu) elm_object_part_content_unset(chrome->frame, "equation.menu");
    elm_layout_file_set(chrome->frame, path, "equation/frame");
+   {
+      /* Only touch the window when the decoration mode really changes. */
+      Eina_Bool native = equation_theme_native(path);
+      if (elm_win_borderless_get(window) == native) elm_win_borderless_set(window, !native);
+      if (elm_win_alpha_get(window) == native) elm_win_alpha_set(window, !native);
+   }
    if (chrome->content)
      elm_object_part_content_set(chrome->frame, "equation.content", chrome->content);
    elm_object_part_content_set(chrome->frame, "equation.controls", chrome->controls);

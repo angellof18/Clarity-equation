@@ -9,11 +9,12 @@
 #include <string.h>
 #include <unistd.h>
 
-const Equation_Theme_Info equation_theme_catalog[4]
+const Equation_Theme_Info equation_theme_catalog[5]
   = { { "observatory", N_("Observatory"), N_("Midnight instruments / cyan starlight") },
        { "atelier", N_("Atelier"), N_("Warm paper / a study in numbers") },
        { "crazy_lab", N_("Crazy Lab"), N_("Glass cathodes / high voltage arithmetic") },
-       { "midnight", N_("Midnight"), N_("Elaro blues / rocking waveform") } };
+       { "midnight", N_("Midnight"), N_("Elaro blues / rocking waveform") },
+       { "clarity", N_("Clarity"), N_("Follows your desktop palette") } };
 
 static bool
 equation_theme_valid(const char *path)
@@ -68,4 +69,79 @@ equation_theme_display_set(Evas_Object *display, const char *value)
           elm_object_part_text_set(display, part, digit);
      }
    elm_layout_signal_emit(display, digits ? "equation,digits" : "equation,compact", "equation");
+}
+
+/* A theme asks for native window decorations with the data item
+ * "equation.theme.native" = "1" (Clarity does; the others draw their own). */
+bool
+equation_theme_native(const char *path)
+{
+   const char *value = path ? edje_file_data_get(path, "equation.theme.native") : NULL;
+   return value && !strcmp(value, "1");
+}
+
+/* Colour classes used by the Clarity theme. They are copied from the system
+ * Elementary theme so the calculator follows its light/dark palette. */
+static const char *const equation_theme_color_classes[] = {
+   ":bg", ":fg", ":selected", "/bg/normal/frame", "/bg/normal/entry", "/bg/normal/button",
+   "/bg/pressed/button", "/fg/disabled/button", "/bg/selected/list/item"
+};
+static Evas_Object *equation_theme_color_window;
+static Ecore_Event_Handler *equation_theme_color_handler;
+
+static void
+equation_theme_colors_sync(void)
+{
+   if (!equation_theme_color_window) return;
+   /* Probe a separate theme: the application theme is an overlay on the
+    * default one and would hide the system's own button. */
+   Elm_Theme *probe = elm_theme_new();
+   elm_theme_set(probe, elm_theme_get(NULL));
+   Evas_Object *layout = elm_layout_add(equation_theme_color_window);
+   elm_object_theme_set(layout, probe);
+   for (unsigned i = 0; i < EINA_C_ARRAY_LENGTH(equation_theme_color_classes); ++i)
+     edje_color_class_del(equation_theme_color_classes[i]);
+   if (elm_layout_theme_set(layout, "button", "base", "default"))
+     {
+        Evas_Object *edje = elm_layout_edje_get(layout);
+        for (unsigned i = 0; i < EINA_C_ARRAY_LENGTH(equation_theme_color_classes); ++i)
+          {
+             int c[12];
+             if (edje_object_color_class_get(edje, equation_theme_color_classes[i], &c[0], &c[1],
+                                             &c[2], &c[3], &c[4], &c[5], &c[6], &c[7], &c[8], &c[9],
+                                             &c[10], &c[11]))
+               edje_color_class_set(equation_theme_color_classes[i], c[0], c[1], c[2], c[3], c[4],
+                                    c[5], c[6], c[7], c[8], c[9], c[10], c[11]);
+          }
+     }
+   evas_object_del(layout);
+   elm_theme_free(probe);
+}
+
+static Eina_Bool
+equation_theme_colors_changed(void *data EINA_UNUSED, int type EINA_UNUSED, void *event EINA_UNUSED)
+{
+   equation_theme_colors_sync();
+   return ECORE_CALLBACK_PASS_ON;
+}
+
+static void
+equation_theme_colors_window_deleted(void *data EINA_UNUSED, Evas *canvas EINA_UNUSED,
+                                     Evas_Object *object EINA_UNUSED, void *event EINA_UNUSED)
+{
+   equation_theme_color_window = NULL;
+   if (equation_theme_color_handler) ecore_event_handler_del(equation_theme_color_handler);
+   equation_theme_color_handler = NULL;
+}
+
+void
+equation_theme_colors_watch(Evas_Object *window)
+{
+   equation_theme_color_window = window;
+   evas_object_event_callback_add(window, EVAS_CALLBACK_DEL, equation_theme_colors_window_deleted,
+                                  NULL);
+   if (!equation_theme_color_handler)
+     equation_theme_color_handler
+       = ecore_event_handler_add(ELM_EVENT_CONFIG_ALL_CHANGED, equation_theme_colors_changed, NULL);
+   equation_theme_colors_sync();
 }
