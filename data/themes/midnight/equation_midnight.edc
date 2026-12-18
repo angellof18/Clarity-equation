@@ -1,0 +1,29 @@
+/* Core colours follow Elaro's Midnight palette. */
+#define BG 19 26 42 255
+#define PANEL 28 38 58 255
+#define EDGE 48 65 91 255
+#define INK 224 233 248 255
+#define ACCENT 123 177 255 255
+#define RGB_ACCENT 123 177 255
+#define MUTE 142 150 165 255
+#define DISPLAY 16 22 36 255
+#define ENTRY_STYLE "font=Sans font_size=11 color=#e0e9f8ff wrap=none"
+#define GUIDE_STYLE "font=Sans font_size=11 color=#8e96a5ff wrap=none"
+#define LABEL_STYLE "font=Sans font_size=10 color=#8e96a5ff wrap=none"
+#define THEME_SUBTITLE "MIDNIGHT"
+#define THEME_LABEL "Midnight"
+#define ATELIER 0
+#define LAB 0
+#define MIDNIGHT 1
+#include "images/equation_images.edc"
+efl_version: 1 26;
+data { item: "equation.theme.name" THEME_LABEL; item: "equation.theme.version" "1"; }
+collections {
+ #include "../common/groups/equation_frame.edc"
+ #include "../common/groups/equation_buttons.edc"
+ #include "../common/groups/equation_choices.edc"
+ #include "../common/groups/equation_fields.edc"
+ #include "../common/groups/equation_popup.edc"
+ #include "../common/groups/equation_display.edc"
+ #include "../common/groups/equation_results.edc"
+}

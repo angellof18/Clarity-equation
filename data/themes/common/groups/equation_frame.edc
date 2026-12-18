@@ -1,0 +1,95 @@
+/* Native client decorations: hit surfaces, widget controls, content swallow. */
+group { name: "equation/frame";
+ parts {
+  /* Shared 2x nine-slice: tight padding contains the soft shadow. */
+  part { name: "equation.shadow"; type: IMAGE; scale: 1; mouse_events: 0;
+   description { state: "default" 0.0;
+    image.normal: "equation_window_shadow.png";
+    image.border: 96 96 96 96; image.border_scale: 1; image.border_scale_by: 0.5;
+   }
+   description { state: "maximized" 0.0; inherit: "default" 0.0; visible: 0; }
+  }
+  part { name: "body"; type: IMAGE; scale: 1; mouse_events: 0;
+   description { state: "default" 0.0; offset_scale: 1; rel1.offset: 8 5; rel2.offset: -9 -13; image.normal: "equation_body.svg"; image.border: 24 24 56 24; }
+   description { state: "maximized" 0.0; inherit: "default" 0.0; rel1.offset: 0 0; rel2.offset: -1 -1; }
+  }
+  part { name: "header_rule"; type: IMAGE; scale: 1; mouse_events: 0;
+   description { state: "default" 0.0; offset_scale: 1; rel.to: "body";
+    rel1.offset: 13 49; rel2 { relative: 1 0; offset: -14 51; }
+    image.normal: "equation_rule.svg";
+    fill.size { relative: 0 0; offset: 32 4; }
+   }
+  }
+  part { name: "header_shadow_0"; type: RECT; scale: 1; mouse_events: 0;
+   description { state: "default" 0.0; offset_scale: 1; rel.to: "body"; color: 0 0 0 40;
+    rel1 { relative: 0 0; offset: 13 52; } rel2 { relative: 1 0; offset: -14 52; } }
+  }
+  part { name: "header_shadow_1"; type: RECT; scale: 1; mouse_events: 0;
+   description { state: "default" 0.0; offset_scale: 1; rel.to: "body"; color: 0 0 0 28;
+    rel1 { relative: 0 0; offset: 13 53; } rel2 { relative: 1 0; offset: -14 53; } }
+  }
+  part { name: "header_shadow_2"; type: RECT; scale: 1; mouse_events: 0;
+   description { state: "default" 0.0; offset_scale: 1; rel.to: "body"; color: 0 0 0 18;
+    rel1 { relative: 0 0; offset: 13 54; } rel2 { relative: 1 0; offset: -14 54; } }
+  }
+  part { name: "header_shadow_3"; type: RECT; scale: 1; mouse_events: 0;
+   description { state: "default" 0.0; offset_scale: 1; rel.to: "body"; color: 0 0 0 10;
+    rel1 { relative: 0 0; offset: 13 55; } rel2 { relative: 1 0; offset: -14 55; } }
+  }
+  part { name: "header_shadow_4"; type: RECT; scale: 1; mouse_events: 0;
+   description { state: "default" 0.0; offset_scale: 1; rel.to: "body"; color: 0 0 0 5;
+    rel1 { relative: 0 0; offset: 13 56; } rel2 { relative: 1 0; offset: -14 56; } }
+  }
+  part { name: "header_shadow_5"; type: RECT; scale: 1; mouse_events: 0;
+   description { state: "default" 0.0; offset_scale: 1; rel.to: "body"; color: 0 0 0 2;
+    rel1 { relative: 0 0; offset: 13 57; } rel2 { relative: 1 0; offset: -14 57; } }
+  }
+  part { name: "equation.move"; type: RECT;
+   scale: 1; description { state: "default" 0.0; offset_scale: 1; rel.to: "body"; color: 0 0 0 0;
+    rel1.offset: 6 6; rel2 { relative: 1 0; offset: -7 47; } }
+  }
+  part { name: "equation.title"; type: TEXT; scale: 1; mouse_events: 0;
+   description { state: "default" 0.0; offset_scale: 1; rel.to: "body";
+    rel1.offset: 55 7; rel2 { relative: 1 0; offset: -125 27; } color: INK;
+    text { font: "Sans:style=Bold"; size: 15; align: 0 0.5; min: 0 1; ellipsis: 1; } }
+   description { state: "dialog" 0.0; inherit: "default" 0.0; rel1.offset: 22 7; rel2.offset: -65 27; }
+  }
+  part { name: "equation.subtitle"; type: TEXT; scale: 1; mouse_events: 0;
+   description { state: "default" 0.0; offset_scale: 1; rel.to: "body";
+    rel1.offset: 55 27; rel2 { relative: 1 0; offset: -115 41; } color: MUTE;
+    text { text: THEME_SUBTITLE; font: "Monospace"; size: 7; align: 0 0.5; ellipsis: 1; } }
+   description { state: "dialog" 0.0; inherit: "default" 0.0; rel1.offset: 22 27; }
+  }
+  part { name: "equation.menu"; type: SWALLOW; scale: 1;
+   description { state: "default" 0.0; offset_scale: 1; rel.to: "body";
+    rel1 { relative: 0 0; offset: 13 8; } rel2 { relative: 0 0; offset: 44 39; } }
+  }
+  part { name: "equation.controls"; type: SWALLOW; scale: 1;
+   description { state: "default" 0.0; offset_scale: 1; rel.to: "body";
+    rel1 { relative: 1 0; offset: -110 8; } rel2 { relative: 1 0; offset: -17 39; } }
+   description { state: "dialog" 0.0; inherit: "default" 0.0; rel1.offset: -49 8; }
+  }
+  part { name: "equation.content"; type: SWALLOW; scale: 1;
+   description { state: "default" 0.0; offset_scale: 1; rel.to: "body";
+    rel1.offset: 12 64; rel2.offset: -13 -13; } }
+#define GRIP(n,x1,y1,x2,y2,ox1,oy1,ox2,oy2) \
+  part { name: n; type: RECT; scale: 1; description { state: "default" 0.0; offset_scale: 1; rel.to: "body"; color: 0 0 0 0; rel1 { relative: x1 y1; offset: ox1 oy1; } rel2 { relative: x2 y2; offset: ox2 oy2; } } }
+  GRIP("top",0,0,1,0, 7,0,-8,6)
+  GRIP("bottom",0,1,1,1, 7,-7,-8,-1)
+  GRIP("left",0,0,0,1, 0,7,6,-8)
+  GRIP("right",1,0,1,1, -7,7,-1,-8)
+  GRIP("tl",0,0,0,0, 0,0,6,6)
+  GRIP("tr",1,0,1,0, -7,0,-1,6)
+  GRIP("bl",0,1,0,1, 0,-7,6,-1)
+  GRIP("br",1,1,1,1, -7,-7,-1,-1)
+#undef GRIP
+ }
+ programs {
+  program { signal: "equation,maximized"; source: "equation";
+   action: STATE_SET "maximized" 0.0; target: "body"; target: "equation.shadow"; }
+  program { signal: "equation,restored"; source: "equation";
+   action: STATE_SET "default" 0.0; target: "body"; target: "equation.shadow"; }
+  program { signal: "equation,dialog"; source: "equation";
+   action: STATE_SET "dialog" 0.0; target: "equation.title"; target: "equation.subtitle"; target: "equation.controls"; }
+ }
+}
