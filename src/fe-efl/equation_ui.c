@@ -361,14 +361,17 @@ equation_menu_show(void *data, Evas_Object *object EINA_UNUSED, void *event_info
    evas_object_size_hint_align_set(separator, EVAS_HINT_FILL, 0.5);
    elm_box_pack_end(box, separator);
    evas_object_show(separator);
-   Evas_Object *animations = elm_check_add(box);
-   elm_object_style_set(animations, "toggle");
-   elm_object_text_set(animations, _("Ambient animations"));
-   elm_check_state_set(animations, ui->config.animations);
-   evas_object_name_set(animations, "equation_animations");
-   evas_object_smart_callback_add(animations, "changed", equation_motion_changed, ui);
-   elm_box_pack_end(box, animations);
-   evas_object_show(animations);
+   if (equation_theme_ambient(ui->theme_path))
+     {
+        Evas_Object *animations = elm_check_add(box);
+        elm_object_style_set(animations, "toggle");
+        elm_object_text_set(animations, _("Ambient animations"));
+        elm_check_state_set(animations, ui->config.animations);
+        evas_object_name_set(animations, "equation_animations");
+        evas_object_smart_callback_add(animations, "changed", equation_motion_changed, ui);
+        elm_box_pack_end(box, animations);
+        evas_object_show(animations);
+     }
    ui->theme_status
      = equation_label(ui, box, ui->config_failed ? _("Preferences could not be saved.") : "");
    if (ui->config_failed)

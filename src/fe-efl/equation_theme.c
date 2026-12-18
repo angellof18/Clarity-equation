@@ -154,3 +154,12 @@ equation_theme_simple_wide(const char *path)
    const char *value = path ? edje_file_data_get(path, "equation.theme.simple_wide") : NULL;
    return value && !strcmp(value, "1");
 }
+
+/* "equation.theme.ambient" = "0": the theme has no ambient animations, so the
+ * settings menu does not offer the switch. Themes without the item keep it. */
+bool
+equation_theme_ambient(const char *path)
+{
+   const char *value = path ? edje_file_data_get(path, "equation.theme.ambient") : NULL;
+   return !(value && !strcmp(value, "0"));
+}

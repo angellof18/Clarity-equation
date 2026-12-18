@@ -7,8 +7,9 @@ group { name: "elm/check/base/default";
    description { state: "default" 0.0; color: 255 255 255 255; }
    description { state: "disabled" 0.0; inherit: "default" 0.0; color: 255 255 255 100; }
   }
-  part { name: "hover"; type: RECT; mouse_events: 0; clip_to: "clip";
-   description { state: "default" 0.0; color: 255 255 255 0; color_class: ":fg"; }
+  part { name: "hover"; type: IMAGE; mouse_events: 0; clip_to: "clip"; scale: 1;
+   description { state: "default" 0.0; image.normal: "equation_key.svg"; image.border: 12 12 12 12;
+    color: 255 255 255 0; color_class: ":fg"; }
    description { state: "over" 0.0; inherit: "default" 0.0; color: 255 255 255 18; color_class: ":fg"; }
    description { state: "pressed" 0.0; inherit: "default" 0.0; color: 255 255 255 34; color_class: ":fg"; }
   }
@@ -56,8 +57,9 @@ group { name: "elm/radio/base/default";
    description { state: "default" 0.0; color: 255 255 255 255; }
    description { state: "disabled" 0.0; inherit: "default" 0.0; color: 255 255 255 100; }
   }
-  part { name: "hover"; type: RECT; mouse_events: 0; clip_to: "clip";
-   description { state: "default" 0.0; color: 255 255 255 0; color_class: ":fg"; }
+  part { name: "hover"; type: IMAGE; mouse_events: 0; clip_to: "clip"; scale: 1;
+   description { state: "default" 0.0; image.normal: "equation_key.svg"; image.border: 12 12 12 12;
+    color: 255 255 255 0; color_class: ":fg"; }
    description { state: "over" 0.0; inherit: "default" 0.0; color: 255 255 255 18; color_class: ":fg"; }
    description { state: "pressed" 0.0; inherit: "default" 0.0; color: 255 255 255 34; color_class: ":fg"; }
   }
