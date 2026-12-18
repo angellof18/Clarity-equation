@@ -1,0 +1,319 @@
+# Spanish translation for Equation.
+# This file is distributed under the same license as the equation package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: equation\n"
+"Report-Msgid-Bugs-To: enlightenment-devel@lists.sourceforge.net\n"
+"POT-Creation-Date: 2026-12-18 14:01-0600\n"
+"PO-Revision-Date: 2026-12-18 14:30-0600\n"
+"Last-Translator: Clarity-desktop\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/engine/equation_engine.c:36
+#, c-format
+msgid "%s at column %zu"
+msgstr "%s en la columna %zu"
+
+#: src/engine/equation_engine.c:64 src/engine/equation_engine.c:228
+msgid "Expression is too deeply nested"
+msgstr "La expresión tiene demasiados niveles de anidación"
+
+#: src/engine/equation_engine.c:84
+msgid "Bitwise NOT requires programmer mode"
+msgstr "El NOT a nivel de bits requiere el modo Programador"
+
+#: src/engine/equation_engine.c:89 src/engine/equation_engine.c:159
+msgid "Expected closing parenthesis"
+msgstr "Se esperaba un paréntesis de cierre"
+
+#: src/engine/equation_engine.c:118
+msgid "Integer literal exceeds 64 bits"
+msgstr "El número entero supera los 64 bits"
+
+#: src/engine/equation_engine.c:124
+msgid "Expected integer digits"
+msgstr "Se esperaban dígitos enteros"
+
+#: src/engine/equation_engine.c:131
+msgid "Invalid number"
+msgstr "Número no válido"
+
+#: src/engine/equation_engine.c:143
+msgid "Unknown number or function"
+msgstr "Número o función desconocidos"
+
+#: src/engine/equation_engine.c:154
+msgid "Expected function argument in parentheses"
+msgstr "Se esperaba el argumento de la función entre paréntesis"
+
+#: src/engine/equation_engine.c:189
+msgid "Unknown function"
+msgstr "Función desconocida"
+
+#: src/engine/equation_engine.c:195 src/engine/equation_engine.c:305
+#: src/engine/equation_engine.c:334
+msgid "Result is outside the real finite number range"
+msgstr "El resultado está fuera del rango de los números reales finitos"
+
+#: src/engine/equation_engine.c:252 src/engine/equation_engine.c:292
+msgid "Division by zero"
+msgstr "División entre cero"
+
+#: src/engine/equation_engine.c:269
+msgid "Shift count must be between 0 and 63"
+msgstr "El desplazamiento debe estar entre 0 y 63"
+
+#: src/engine/equation_engine.c:302
+msgid "Bitwise operators require programmer mode"
+msgstr "Los operadores a nivel de bits requieren el modo Programador"
+
+#: src/engine/equation_engine.c:317
+msgid "Unsupported input base"
+msgstr "Base de entrada no admitida"
+
+#: src/engine/equation_engine.c:322
+msgid "Expression is missing or too long"
+msgstr "Falta la expresión o es demasiado larga"
+
+#: src/engine/equation_engine.c:332
+msgid "Unexpected input"
+msgstr "Entrada inesperada"
+
+#: src/engine/equation_engine.c:351 src/engine/equation_engine.c:353
+msgid "Requires an integer within 64 bits"
+msgstr "Requiere un número entero de hasta 64 bits"
+
+#: src/fe-efl/equation_ui.c:99 src/fe-efl/equation_ui.c:101
+#: src/fe-efl/equation_ui.c:381
+msgid "About Equation"
+msgstr "Acerca de Equation"
+
+#: src/fe-efl/equation_ui.c:111
+msgid ""
+"Simple, scientific and programmer calculator\n"
+"Decimal, hexadecimal and binary results\n"
+"\n"
+"Built with Elementary / EFL\n"
+"\n"
+"© Enlightenment Development Team\n"
+"GNU General Public License, version 2"
+msgstr ""
+"Calculadora simple, científica y de programador\n"
+"Resultados decimales, hexadecimales y binarios\n"
+"\n"
+"Creada con Elementary / EFL\n"
+"\n"
+"© Enlightenment Development Team\n"
+"Licencia Pública General de GNU, versión 2"
+
+#: src/fe-efl/equation_ui.c:116 src/fe-efl/equation_ui.c:323
+#: src/fe-efl/equation_ui.c:324 src/fe-efl/equation_window.c:209
+msgid "Close"
+msgstr "Cerrar"
+
+#: src/fe-efl/equation_ui.c:132
+msgid "Applied, but preferences could not be saved."
+msgstr "Aplicado, pero no se pudieron guardar las preferencias."
+
+#: src/fe-efl/equation_ui.c:200
+msgid "COPIED TO CLIPBOARD"
+msgstr "COPIADO AL PORTAPAPELES"
+
+#: src/fe-efl/equation_ui.c:201
+msgid "SIMPLE"
+msgstr "SIMPLE"
+
+#: src/fe-efl/equation_ui.c:202
+msgid "PROGRAMMER / UNSIGNED 64"
+msgstr "PROGRAMADOR / 64 BITS SIN SIGNO"
+
+#: src/fe-efl/equation_ui.c:203
+msgid "SCIENTIFIC / DEGREES"
+msgstr "CIENTÍFICA / GRADOS"
+
+#: src/fe-efl/equation_ui.c:204
+msgid "SCIENTIFIC / RADIANS"
+msgstr "CIENTÍFICA / RADIANES"
+
+#: src/fe-efl/equation_ui.c:215 src/fe-efl/equation_ui.c:771
+#: src/fe-efl/equation_ui.c:772
+msgid "Copy result"
+msgstr "Copiar resultado"
+
+#: src/fe-efl/equation_ui.c:235
+msgid "Copied"
+msgstr "Copiado"
+
+#: src/fe-efl/equation_ui.c:235
+msgid "Clipboard unavailable"
+msgstr "Portapapeles no disponible"
+
+#: src/fe-efl/equation_ui.c:243
+msgid "DECIMAL / RESULT"
+msgstr "DECIMAL / RESULTADO"
+
+#: src/fe-efl/equation_ui.c:244
+msgid "HEX / 16"
+msgstr "HEX / 16"
+
+#: src/fe-efl/equation_ui.c:244
+msgid "BIN / 02"
+msgstr "BIN / 02"
+
+#: src/fe-efl/equation_ui.c:319
+msgid "Settings"
+msgstr "Ajustes"
+
+#: src/fe-efl/equation_ui.c:332
+msgid "Theme"
+msgstr "Tema"
+
+#: src/fe-efl/equation_ui.c:368
+msgid "Ambient animations"
+msgstr "Animaciones ambientales"
+
+#: src/fe-efl/equation_ui.c:376
+msgid "Preferences could not be saved."
+msgstr "No se pudieron guardar las preferencias."
+
+#: src/fe-efl/equation_ui.c:394
+msgid "Hex expression (e.g. FF + 1)"
+msgstr "Expresión hexadecimal (p. ej. FF + 1)"
+
+#: src/fe-efl/equation_ui.c:395
+msgid "Binary expression (e.g. 1010 + 1)"
+msgstr "Expresión binaria (p. ej. 1010 + 1)"
+
+#: src/fe-efl/equation_ui.c:396
+msgid "Decimal expression (e.g. 42 + 1)"
+msgstr "Expresión decimal (p. ej. 42 + 1)"
+
+#: src/fe-efl/equation_ui.c:609
+msgid "Clear"
+msgstr "Borrar"
+
+#: src/fe-efl/equation_ui.c:610
+msgid "Back"
+msgstr "Atrás"
+
+#: src/fe-efl/equation_ui.c:691
+msgid "Scientific"
+msgstr "Científica"
+
+#: src/fe-efl/equation_ui.c:698
+msgid "Programmer"
+msgstr "Programador"
+
+#: src/fe-efl/equation_ui.c:706
+msgid "Simple"
+msgstr "Simple"
+
+#: src/fe-efl/equation_ui.c:718
+msgid "Degrees"
+msgstr "Grados"
+
+#: src/fe-efl/equation_ui.c:719
+msgid "Unchecked: angles in radians"
+msgstr "Sin marcar: ángulos en radianes"
+
+#: src/fe-efl/equation_ui.c:727
+msgid "Enter an expression, then press Enter"
+msgstr "Escribe una expresión y pulsa Intro"
+
+#: src/fe-efl/equation_ui.c:737
+msgid "Input base:"
+msgstr "Base de entrada:"
+
+#: src/fe-efl/equation_ui.c:738
+msgid "Decimal (10)"
+msgstr "Decimal (10)"
+
+#: src/fe-efl/equation_ui.c:738
+msgid "Hex (16)"
+msgstr "Hex (16)"
+
+#: src/fe-efl/equation_ui.c:738
+msgid "Binary (2)"
+msgstr "Binario (2)"
+
+#: src/fe-efl/equation_ui.c:759
+msgid "Base for unprefixed integers. Use 0b, 0d or 0x to override it."
+msgstr "Base para los enteros sin prefijo. Usa 0b, 0d o 0x para cambiarla."
+
+#: src/fe-efl/equation_ui.c:796
+msgid "Hexadecimal result"
+msgstr "Resultado hexadecimal"
+
+#: src/fe-efl/equation_ui.c:796
+msgid "Binary result"
+msgstr "Resultado binario"
+
+#: src/fe-efl/equation_window.c:202
+msgid "Application menu"
+msgstr "Menú de la aplicación"
+
+#: src/fe-efl/equation_window.c:206
+msgid "Minimize"
+msgstr "Minimizar"
+
+#: src/fe-efl/equation_window.c:207
+msgid "Maximize or restore"
+msgstr "Maximizar o restaurar"
+
+#: src/fe-efl/equation_theme.c:13
+msgid "Observatory"
+msgstr "Observatory"
+
+#: src/fe-efl/equation_theme.c:13
+msgid "Midnight instruments / cyan starlight"
+msgstr "Instrumentos de medianoche / luz estelar cian"
+
+#: src/fe-efl/equation_theme.c:14
+msgid "Atelier"
+msgstr "Atelier"
+
+#: src/fe-efl/equation_theme.c:14
+msgid "Warm paper / a study in numbers"
+msgstr "Papel cálido / un estudio en números"
+
+#: src/fe-efl/equation_theme.c:15
+msgid "Crazy Lab"
+msgstr "Crazy Lab"
+
+#: src/fe-efl/equation_theme.c:15
+msgid "Glass cathodes / high voltage arithmetic"
+msgstr "Cátodos de vidrio / aritmética de alto voltaje"
+
+#: src/fe-efl/equation_theme.c:16
+msgid "Midnight"
+msgstr "Midnight"
+
+#: src/fe-efl/equation_theme.c:16
+msgid "Elaro blues / rocking waveform"
+msgstr "Azules de Elaro / onda oscilante"
+
+#: src/fe-efl/equation_theme.c:17
+msgid "Clarity"
+msgstr "Clarity"
+
+#: src/fe-efl/equation_theme.c:17
+msgid "Follows your desktop palette"
+msgstr "Sigue la paleta de tu escritorio"
+
+#: data/equation_calculator.desktop:3
+msgid "Equation"
+msgstr "Equation"
+
+#: data/equation_calculator.desktop:4
+msgid "Scientific and programmer calculator"
+msgstr "Calculadora científica y de programador"
+
+#: data/equation_calculator.desktop:9
+msgid "calculator;scientific;programmer;hexadecimal;binary;"
+msgstr "calculadora;científica;programador;hexadecimal;binario;"

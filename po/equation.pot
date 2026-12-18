@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: equation\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 13:20+0000\n"
+"POT-Creation-Date: 2026-12-18 14:01-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,7 +22,7 @@ msgstr ""
 msgid "%s at column %zu"
 msgstr ""
 
-#: src/engine/equation_engine.c:64 src/engine/equation_engine.c:225
+#: src/engine/equation_engine.c:64 src/engine/equation_engine.c:228
 msgid "Expression is too deeply nested"
 msgstr ""
 
@@ -30,69 +30,73 @@ msgstr ""
 msgid "Bitwise NOT requires programmer mode"
 msgstr ""
 
-#: src/engine/equation_engine.c:89 src/engine/equation_engine.c:156
+#: src/engine/equation_engine.c:89 src/engine/equation_engine.c:159
 msgid "Expected closing parenthesis"
 msgstr ""
 
-#: src/engine/equation_engine.c:115
+#: src/engine/equation_engine.c:118
 msgid "Integer literal exceeds 64 bits"
 msgstr ""
 
-#: src/engine/equation_engine.c:121
+#: src/engine/equation_engine.c:124
 msgid "Expected integer digits"
 msgstr ""
 
-#: src/engine/equation_engine.c:128
+#: src/engine/equation_engine.c:131
 msgid "Invalid number"
 msgstr ""
 
-#: src/engine/equation_engine.c:140
+#: src/engine/equation_engine.c:143
 msgid "Unknown number or function"
 msgstr ""
 
-#: src/engine/equation_engine.c:151
+#: src/engine/equation_engine.c:154
 msgid "Expected function argument in parentheses"
 msgstr ""
 
-#: src/engine/equation_engine.c:186
+#: src/engine/equation_engine.c:189
 msgid "Unknown function"
 msgstr ""
 
-#: src/engine/equation_engine.c:192 src/engine/equation_engine.c:302
-#: src/engine/equation_engine.c:325
+#: src/engine/equation_engine.c:195 src/engine/equation_engine.c:305
+#: src/engine/equation_engine.c:334
 msgid "Result is outside the real finite number range"
 msgstr ""
 
-#: src/engine/equation_engine.c:249 src/engine/equation_engine.c:289
+#: src/engine/equation_engine.c:252 src/engine/equation_engine.c:292
 msgid "Division by zero"
 msgstr ""
 
-#: src/engine/equation_engine.c:266
+#: src/engine/equation_engine.c:269
 msgid "Shift count must be between 0 and 63"
 msgstr ""
 
-#: src/engine/equation_engine.c:299
+#: src/engine/equation_engine.c:302
 msgid "Bitwise operators require programmer mode"
 msgstr ""
 
-#: src/engine/equation_engine.c:314
+#: src/engine/equation_engine.c:317
+msgid "Unsupported input base"
+msgstr ""
+
+#: src/engine/equation_engine.c:322
 msgid "Expression is missing or too long"
 msgstr ""
 
-#: src/engine/equation_engine.c:323
+#: src/engine/equation_engine.c:332
 msgid "Unexpected input"
 msgstr ""
 
-#: src/engine/equation_engine.c:342 src/engine/equation_engine.c:344
+#: src/engine/equation_engine.c:351 src/engine/equation_engine.c:353
 msgid "Requires an integer within 64 bits"
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:86 src/fe-efl/equation_ui.c:88
-#: src/fe-efl/equation_ui.c:333
+#: src/fe-efl/equation_ui.c:99 src/fe-efl/equation_ui.c:101
+#: src/fe-efl/equation_ui.c:381
 msgid "About Equation"
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:98
+#: src/fe-efl/equation_ui.c:111
 msgid ""
 "Simple, scientific and programmer calculator\n"
 "Decimal, hexadecimal and binary results\n"
@@ -103,117 +107,157 @@ msgid ""
 "GNU General Public License, version 2"
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:103 src/fe-efl/equation_ui.c:339
-#: src/fe-efl/equation_window.c:165
+#: src/fe-efl/equation_ui.c:116 src/fe-efl/equation_ui.c:323
+#: src/fe-efl/equation_ui.c:324 src/fe-efl/equation_window.c:209
 msgid "Close"
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:141
+#: src/fe-efl/equation_ui.c:132
 msgid "Applied, but preferences could not be saved."
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:180
+#: src/fe-efl/equation_ui.c:200
 msgid "COPIED TO CLIPBOARD"
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:181
+#: src/fe-efl/equation_ui.c:201
+msgid "SIMPLE"
+msgstr ""
+
+#: src/fe-efl/equation_ui.c:202
 msgid "PROGRAMMER / UNSIGNED 64"
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:182
+#: src/fe-efl/equation_ui.c:203
 msgid "SCIENTIFIC / DEGREES"
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:183
+#: src/fe-efl/equation_ui.c:204
 msgid "SCIENTIFIC / RADIANS"
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:194 src/fe-efl/equation_ui.c:590
-#: src/fe-efl/equation_ui.c:591
+#: src/fe-efl/equation_ui.c:215 src/fe-efl/equation_ui.c:771
+#: src/fe-efl/equation_ui.c:772
 msgid "Copy result"
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:214
+#: src/fe-efl/equation_ui.c:235
 msgid "Copied"
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:214
+#: src/fe-efl/equation_ui.c:235
 msgid "Clipboard unavailable"
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:222
+#: src/fe-efl/equation_ui.c:243
 msgid "DECIMAL / RESULT"
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:223
+#: src/fe-efl/equation_ui.c:244
 msgid "HEX / 16"
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:223
+#: src/fe-efl/equation_ui.c:244
 msgid "BIN / 02"
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:301
-msgid "<b>Appearance</b>"
+#: src/fe-efl/equation_ui.c:319
+msgid "Settings"
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:311
+#: src/fe-efl/equation_ui.c:332
+msgid "Theme"
+msgstr ""
+
+#: src/fe-efl/equation_ui.c:368
 msgid "Ambient animations"
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:327
+#: src/fe-efl/equation_ui.c:376
 msgid "Preferences could not be saved."
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:335
-msgid "Quit"
+#: src/fe-efl/equation_ui.c:394
+msgid "Hex expression (e.g. FF + 1)"
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:469
+#: src/fe-efl/equation_ui.c:395
+msgid "Binary expression (e.g. 1010 + 1)"
+msgstr ""
+
+#: src/fe-efl/equation_ui.c:396
+msgid "Decimal expression (e.g. 42 + 1)"
+msgstr ""
+
+#: src/fe-efl/equation_ui.c:609
 msgid "Clear"
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:470
+#: src/fe-efl/equation_ui.c:610
 msgid "Back"
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:548
+#: src/fe-efl/equation_ui.c:691
 msgid "Scientific"
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:554
+#: src/fe-efl/equation_ui.c:698
 msgid "Programmer"
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:564
+#: src/fe-efl/equation_ui.c:706
+msgid "Simple"
+msgstr ""
+
+#: src/fe-efl/equation_ui.c:718
 msgid "Degrees"
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:565
+#: src/fe-efl/equation_ui.c:719
 msgid "Unchecked: angles in radians"
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:573
+#: src/fe-efl/equation_ui.c:727
 msgid "Enter an expression, then press Enter"
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:614
+#: src/fe-efl/equation_ui.c:737
+msgid "Input base:"
+msgstr ""
+
+#: src/fe-efl/equation_ui.c:738
+msgid "Decimal (10)"
+msgstr ""
+
+#: src/fe-efl/equation_ui.c:738
+msgid "Hex (16)"
+msgstr ""
+
+#: src/fe-efl/equation_ui.c:738
+msgid "Binary (2)"
+msgstr ""
+
+#: src/fe-efl/equation_ui.c:759
+msgid "Base for unprefixed integers. Use 0b, 0d or 0x to override it."
+msgstr ""
+
+#: src/fe-efl/equation_ui.c:796
 msgid "Hexadecimal result"
 msgstr ""
 
-#: src/fe-efl/equation_ui.c:614
+#: src/fe-efl/equation_ui.c:796
 msgid "Binary result"
 msgstr ""
 
-#: src/fe-efl/equation_window.c:158
+#: src/fe-efl/equation_window.c:202
 msgid "Application menu"
 msgstr ""
 
-#: src/fe-efl/equation_window.c:162
+#: src/fe-efl/equation_window.c:206
 msgid "Minimize"
 msgstr ""
 
-#: src/fe-efl/equation_window.c:163
+#: src/fe-efl/equation_window.c:207
 msgid "Maximize or restore"
 msgstr ""
 
@@ -241,6 +285,22 @@ msgstr ""
 msgid "Glass cathodes / high voltage arithmetic"
 msgstr ""
 
+#: src/fe-efl/equation_theme.c:16
+msgid "Midnight"
+msgstr ""
+
+#: src/fe-efl/equation_theme.c:16
+msgid "Elaro blues / rocking waveform"
+msgstr ""
+
+#: src/fe-efl/equation_theme.c:17
+msgid "Clarity"
+msgstr ""
+
+#: src/fe-efl/equation_theme.c:17
+msgid "Follows your desktop palette"
+msgstr ""
+
 #: data/equation_calculator.desktop:3
 msgid "Equation"
 msgstr ""
@@ -251,20 +311,4 @@ msgstr ""
 
 #: data/equation_calculator.desktop:9
 msgid "calculator;scientific;programmer;hexadecimal;binary;"
-msgstr ""
-
-#: src/fe-efl/equation_theme.c:16
-msgid "Midnight"
-msgstr ""
-
-#: src/fe-efl/equation_theme.c:16
-msgid "Elaro blues / rocking waveform"
-msgstr ""
-
-#: src/fe-efl/equation_ui.c
-msgid "Simple"
-msgstr ""
-
-#: src/fe-efl/equation_ui.c
-msgid "SIMPLE"
 msgstr ""
