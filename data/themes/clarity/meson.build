@@ -7,6 +7,7 @@ equation_themes += custom_target(
     'equation_images.edc',
     'equation_key.svg',
     'equation_display.svg',
+    'equation_display_outline.svg',
     'equation_field.svg',
     'equation_field_outline.svg',
     'equation_popup.svg',

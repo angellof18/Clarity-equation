@@ -1,6 +1,7 @@
 images {
  image: "equation_key.svg" COMP;
  image: "equation_display.svg" COMP;
+ image: "equation_display_outline.svg" COMP;
  image: "equation_field.svg" COMP;
  image: "equation_field_outline.svg" COMP;
  image: "equation_popup.svg" COMP;

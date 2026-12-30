@@ -46,7 +46,7 @@ group { name: "elm/button/base/equation/window";
   part { name: "surface"; type: IMAGE; mouse_events: 0; scale: 1;
    description { state: "default" 0.0; offset_scale: 1; rel1.offset: 2 2; rel2.offset: -3 -3;
     image.normal: "equation_key.svg"; image.border: 12 12 12 12; color: 255 255 255 0; }
-   description { state: "over" 0.0; inherit: "default" 0.0; color: KEY; }
+   description { state: "over" 0.0; inherit: "default" 0.0; }
    description { state: "pressed" 0.0; inherit: "default" 0.0; color: KEY_PRESSED; }
    description { state: "disabled" 0.0; inherit: "default" 0.0; color: 255 255 255 0; }
   }

@@ -84,7 +84,8 @@ equation_theme_native(const char *path)
  * Elementary theme so the calculator follows its light/dark palette. */
 static const char *const equation_theme_color_classes[] = {
    ":bg", ":fg", ":selected", "/bg/normal/frame", "/bg/normal/entry", "/bg/normal/button",
-   "/bg/pressed/button", "/fg/disabled/button", "/bg/selected/list/item"
+   "/bg/pressed/button", "/fg/disabled/button", "/bg/selected/list/item",
+   "/fg/normal/frame/separator" /* EQ-OVERLAY */
 };
 static Evas_Object *equation_theme_color_window;
 static Ecore_Event_Handler *equation_theme_color_handler;
@@ -114,6 +115,17 @@ equation_theme_colors_sync(void)
                                     c[5], c[6], c[7], c[8], c[9], c[10], c[11]);
           }
      }
+   /* EQ-OVERLAY: los overlays de Elementary (palette_editor) ganan al valor del tema */
+   {
+      const Eina_List *ol;
+      const Elm_Color_Overlay *ov;
+
+      EINA_LIST_FOREACH(elm_config_color_overlay_list_get(), ol, ov)
+        edje_color_class_set(ov->color_class,
+                             ov->color.r, ov->color.g, ov->color.b, ov->color.a,
+                             ov->outline.r, ov->outline.g, ov->outline.b, ov->outline.a,
+                             ov->shadow.r, ov->shadow.g, ov->shadow.b, ov->shadow.a);
+   }
    evas_object_del(layout);
    elm_theme_free(probe);
 }
